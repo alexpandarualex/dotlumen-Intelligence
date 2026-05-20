@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "ResearchPiece": {
+      "title": "Research Piece",
+      "description": "A single piece of research data (paper, blog post, patent).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "source": { "type": "string" },
+        "link": { "type": "string", "format": "uri" },
+        "publishedAt": { "type": "string", "format": "date-time", "description": "Firestore server timestamp" },
+        "summary": { "type": "string" },
+        "score": { "type": "number" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "insights": { "type": "array", "items": { "type": "string" } },
+        "originalId": { "type": "string" },
+        "date": { "type": "string", "description": "Short date string YYYY-MM-DD" }
+      },
+      "required": ["title", "source", "publishedAt", "author", "summary"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stored user preferences and saved research.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string" }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "research": {
+      "schema": "ResearchPiece",
+      "description": "Main collection for ingested research publications and data."
+    },
+    "users": {
+      "schema": "UserProfile",
+      "description": "Platform users."
+    }
+  }
+}

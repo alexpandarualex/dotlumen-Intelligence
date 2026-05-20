@@ -1,0 +1,451 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@theme {
+  --font-sans: "Arimo", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Arimo", sans-serif;
+  
+  --color-bg-base: #06090e;
+  --color-ink-base: #f1f5f9;
+  --color-line-base: rgba(241, 245, 249, 0.08);
+  --color-accent-base: #FF5300;
+}
+
+@layer base {
+  body {
+    background-color: #06090e;
+    background-image: 
+      linear-gradient(rgba(241, 245, 249, 0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(241, 245, 249, 0.015) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: #f1f5f9;
+    @apply antialiased selection:bg-[#FF5300] selection:text-white;
+    font-style: normal !important;
+  }
+  
+  /* Force disable italics globally as requested */
+  i, em, .italic, [class*="italic"] {
+    font-style: normal !important;
+  }
+}
+
+/* Intercept standard Tailwind light utilities for an exquisite deep-tech cybernetic swap */
+@layer utilities {
+  .bg-white {
+    background-color: #0c1017 !important;
+  }
+  
+  .bg-bg-base {
+    background-color: #06090e !apply;
+  }
+  
+  .text-gray-900, .text-neutral-900 {
+    color: #f8fafc !important;
+  }
+  
+  .text-gray-800, .text-neutral-800 {
+    color: #f1f5f9 !important;
+  }
+  
+  .text-gray-700, .text-neutral-700 {
+    color: #cbd5e1 !important;
+  }
+  
+  .text-gray-600, .text-neutral-600 {
+    color: #94a3b8 !important;
+  }
+  
+  .text-gray-500, .text-neutral-500 {
+    color: #64748b !important;
+  }
+  
+  .text-gray-400, .text-neutral-400 {
+    color: #475569 !important;
+  }
+
+  .text-gray-300, .text-neutral-300 {
+    color: #334155 !important;
+  }
+  
+  .border-gray-50, .border-neutral-50, .border-gray-100, .border-neutral-100, .border-gray-200, .border-neutral-200, .border-gray-300, .border-neutral-300, .border-ink-base {
+    border-color: rgba(241, 245, 249, 0.08) !important;
+  }
+
+  .border-b-2 {
+    border-bottom-width: 1px !important;
+  }
+  
+  .bg-gray-50, .bg-neutral-50, .bg-neutral-100 {
+    background-color: #0d131f !important;
+  }
+  
+  .bg-gray-100, .bg-neutral-900, .bg-neutral-950 {
+    background-color: #090c12 !important;
+  }
+  
+  .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl {
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5) !important;
+  }
+  
+  .hover:bg-gray-50:hover {
+    background-color: rgba(241, 245, 249, 0.03) !important;
+  }
+  
+  .hover:bg-neutral-50:hover {
+    background-color: rgba(241, 245, 249, 0.03) !important;
+  }
+}
+
+/* Subtle futuristic scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(245, 245, 243, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 83, 0, 0.3);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 83, 0, 0.6);
+}
+
+/* Custom scanline overlay for cinematic terminal HUD ambiance */
+.scanline::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
+  background-size: 100% 4px;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0.12;
+}
+
+
+/* ==========================================
+   GLOBAL FONT MAGNIFICATION (+3px) UTILITIES
+   ========================================== */
+
+html, body {
+  font-size: 19px !important; /* Standard 16px is now 19px (+3) */
+}
+
+/* Scale relative sizing utilities */
+.text-xs { font-size: calc(0.75rem + 3px) !important; }
+.text-sm { font-size: calc(0.875rem + 3px) !important; }
+.text-base { font-size: calc(1rem + 3px) !important; }
+.text-lg { font-size: calc(1.125rem + 3px) !important; }
+.text-xl { font-size: calc(1.25rem + 3px) !important; }
+.text-2xl { font-size: calc(1.5rem + 3px) !important; }
+.text-3xl { font-size: calc(1.875rem + 3px) !important; }
+.text-4xl { font-size: calc(2.25rem + 3px) !important; }
+.text-5xl { font-size: calc(3rem + 3px) !important; }
+
+/* Scale pixel-based styles mapped in JSX classes */
+.text-\[6\.5px\] { font-size: 9.5px !important; }
+.text-\[7px\] { font-size: 10px !important; }
+.text-\[7\.5px\] { font-size: 10.5px !important; }
+.text-\[8px\] { font-size: 11px !important; }
+.text-\[8\.5px\] { font-size: 11.5px !important; }
+.text-\[9px\] { font-size: 12px !important; }
+.text-\[9\.5px\] { font-size: 12.5px !important; }
+.text-\[10px\] { font-size: 13px !important; }
+.text-\[10\.5px\] { font-size: 13.5px !important; }
+.text-\[11px\] { font-size: 14px !important; }
+.text-\[12px\] { font-size: 15px !important; }
+.text-\[13px\] { font-size: 16px !important; }
+.text-\[14px\] { font-size: 17px !important; }
+.text-\[15px\] { font-size: 18px !important; }
+.text-\[16px\] { font-size: 19px !important; }
+.text-\[18px\] { font-size: 21px !important; }
+.text-\[20px\] { font-size: 23px !important; }
+.text-\[24px\] { font-size: 27px !important; }
+.text-\[30px\] { font-size: 33px !important; }
+.text-\[32px\] { font-size: 35px !important; }
+.text-\[42px\] { font-size: 45px !important; }
+
+
+/* ==========================================
+   LIGHT MODE DESIGN THEME SYSTEM OVERRIDES
+   ========================================== */
+
+html.light-theme body,
+.light-theme {
+  background-color: #f8fafc !important;
+  background-image: 
+    linear-gradient(rgba(15, 23, 42, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.015) 1px, transparent 1px) !important;
+  background-size: 32px 32px !important;
+  color: #0f172a !important;
+}
+
+/* Deactivate scanline effect in light mode to preserve crisp contrast */
+html.light-theme .scanline::after {
+  display: none !important;
+}
+
+/* Revert primary color swaps */
+.light-theme .bg-white {
+  background-color: #ffffff !important;
+}
+
+.light-theme .text-gray-900, 
+.light-theme .text-neutral-900 {
+  color: #0f172a !important;
+}
+
+.light-theme .text-gray-800, 
+.light-theme .text-neutral-800 {
+  color: #1e293b !important;
+}
+
+.light-theme .text-gray-700, 
+.light-theme .text-neutral-700 {
+  color: #334155 !important;
+}
+
+.light-theme .text-gray-600, 
+.light-theme .text-neutral-600 {
+  color: #475569 !important;
+}
+
+.light-theme .text-gray-500, 
+.light-theme .text-neutral-500 {
+  color: #64748b !important;
+}
+
+.light-theme .text-gray-400, 
+.light-theme .text-neutral-400 {
+  color: #94a3b8 !important;
+}
+
+.light-theme .text-gray-300, 
+.light-theme .text-neutral-300 {
+  color: #cbd5e1 !important;
+}
+
+.light-theme .bg-gray-50, 
+.light-theme .bg-neutral-50, 
+.light-theme .bg-neutral-100 {
+  background-color: #f8fafc !important;
+}
+
+.light-theme .bg-gray-100, 
+.light-theme .bg-neutral-900, 
+.light-theme .bg-neutral-950 {
+  background-color: #f1f5f9 !important;
+}
+
+.light-theme .shadow-sm, 
+.light-theme .shadow-md, 
+.light-theme .shadow-lg, 
+.light-theme .shadow-xl, 
+.light-theme .shadow-2xl {
+  box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -1px rgba(15, 23, 42, 0.03) !important;
+}
+
+.light-theme .hover:bg-gray-50:hover,
+.light-theme .hover:bg-neutral-50:hover {
+  background-color: rgba(15, 23, 42, 0.03) !important;
+}
+
+/* Override hardcoded dark-mode backgrounds used inside components */
+.light-theme .bg-\[\#06090e\],
+.light-theme .bg-bg-base {
+  background-color: #f8fafc !important;
+}
+
+.light-theme .bg-\[\#0c1017\],
+.light-theme .bg-white\/5,
+.light-theme .bg-white\/10 {
+  background-color: #ffffff !important;
+}
+
+.light-theme .bg-\[\#090c12\],
+.light-theme .bg-\[\#0a0d13\] {
+  background-color: #f1f5f9 !important;
+}
+
+.light-theme .bg-\[\#121926\],
+.light-theme .bg-\[\#0d131f\],
+.light-theme .bg-\[\#141414\] {
+  background-color: #eaede2 !important;
+  background-color: #f1f5f9 !important;
+}
+
+.light-theme .bg-\[\#05070a\] {
+  background-color: #f8fafc !important;
+}
+
+.light-theme .bg-\[\#121926\]\/40 {
+  background-color: rgba(241, 245, 249, 0.6) !important;
+}
+
+.light-theme .bg-\[\#121926\]\/20 {
+  background-color: rgba(241, 245, 249, 0.3) !important;
+}
+
+.light-theme .bg-\[\#121926\]\/30 {
+  background-color: rgba(241, 245, 249, 0.45) !important;
+}
+
+.light-theme .bg-\[\#090c12\]\/80 {
+  background-color: rgba(241, 245, 249, 0.8) !important;
+}
+
+/* Sidebar structure */
+.light-theme aside {
+  background-color: #f8fafc !important;
+  border-right-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Header structure */
+.light-theme header {
+  background-color: #f8fafc !important;
+  border-bottom-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Form controls & inputs */
+.light-theme input,
+.light-theme select,
+.light-theme textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.15) !important;
+}
+
+.light-theme input::placeholder {
+  color: #64748b !important;
+}
+
+/* Borders and dividers */
+.light-theme .border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+.light-theme .border-white\/5 {
+  border-color: rgba(15, 23, 42, 0.05) !important;
+}
+
+.light-theme .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.15) !important;
+}
+
+.light-theme .divide-white\/5 > * {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.light-theme .divide-x > * {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Specific text conversions */
+.light-theme .text-slate-100 {
+  color: #0f172a !important;
+}
+
+.light-theme .text-slate-200 {
+  color: #1e293b !important;
+}
+
+.light-theme .text-slate-300 {
+  color: #334155 !important;
+}
+
+.light-theme .text-slate-400 {
+  color: #475569 !important;
+}
+
+.light-theme .text-slate-500 {
+  color: #64748b !important;
+}
+
+.light-theme .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+.light-theme .text-white\/40, 
+.light-theme .text-white\/60,
+.light-theme .text-white\/50 {
+  color: rgba(15, 23, 42, 0.5) !important;
+}
+
+/* Exclude text elements that should translate to a dark color */
+.light-theme .text-white {
+  color: #1e293b !important;
+}
+
+/* Maintain light highlights inside active badges, active items, green and red indicators */
+.light-theme .bg-\[\#FF5300\] *,
+.light-theme .bg-\[\#FF5300\],
+.light-theme button[class*="bg-[#FF5300]"] *,
+.light-theme button[class*="bg-[#FF5300]"],
+.light-theme .active-tab-text,
+.light-theme .bg-green-600 *,
+.light-theme .bg-green-600,
+.light-theme .bg-red-600 *,
+.light-theme .bg-red-600,
+.light-theme .bg-amber-500\/95 *,
+.light-theme .bg-amber-500\/95,
+.light-theme button.bg-slate-800 *,
+.light-theme button.bg-slate-800,
+.light-theme .bg-slate-800 *,
+.light-theme .bg-slate-800 {
+  color: #ffffff !important;
+}
+
+.light-theme button[class*="bg-neutral-800"]:hover,
+.light-theme button[class*="hover:bg-[#FF5300]"]:hover {
+  background-color: #FF5300 !important;
+  color: #ffffff !important;
+}
+
+/* Recharts / D3 SVG Light Styling Alignments */
+.light-theme .recharts-text,
+.light-theme .recharts-cartesian-axis-tick-value {
+  fill: #475569 !important;
+}
+
+.light-theme .recharts-legend-item-text {
+  color: #1e293b !important;
+}
+
+.light-theme .recharts-tooltip-cursor {
+  stroke: rgba(15, 23, 42, 0.08) !important;
+}
+
+.light-theme .recharts-default-tooltip {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+.light-theme .recharts-tooltip-item {
+  color: #1e293b !important;
+}
+
+.light-theme svg line {
+  stroke: rgba(15, 23, 42, 0.12) !important;
+}
+
+.light-theme svg text {
+  fill: #1e293b !important;
+}
+
+/* Custom Scrollbars in Light theme */
+.light-theme ::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.02) !important;
+}
+
+.light-theme ::-webkit-scrollbar-thumb {
+  background: rgba(255, 83, 0, 0.25) !important;
+}

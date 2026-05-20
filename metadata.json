@@ -1,0 +1,6 @@
+{
+  "name": "dotLumen Intelligence",
+  "description": "Next-generation AI Strategic Intelligence Operating System combining patent tracking, competitor modeling, market gaps discovery, strategic copilot facilities, and predictive scenario synthesis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

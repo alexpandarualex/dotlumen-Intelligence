@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // --- Research Collection ---
+    match /research/{researchId} {
+      allow read: if true;
+      allow create: if isSignedIn() && isValidId(researchId) && isValidResearch(request.resource.data);
+      allow update: if isSignedIn() && isValidId(researchId) && (
+        // Allow updating core fields by any signed in user (ingestion and collaboration)
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'score', 'insights', 'summary', 'tags', 'publishedAt', 'title', 'author', 'source', 'date', 'originalId', 'link'
+        ]) &&
+        isValidResearch(request.resource.data)
+      );
+      allow delete: if isSignedIn();
+    }
+
+    function isValidResearch(data) {
+      return data.keys().hasAll(['title', 'source', 'publishedAt', 'author', 'summary']) &&
+             data.title is string && data.title.size() <= 1000 &&
+             data.source is string && data.source.size() <= 100 &&
+             data.author is string && data.author.size() <= 200 &&
+             data.summary is string && data.summary.size() <= 5000 &&
+             data.publishedAt is timestamp;
+    }
+
+    // --- Strategic Alerts ---
+    match /alerts/{alertId} {
+      allow read: if true;
+      allow write: if isSignedIn() && isValidId(alertId);
+    }
+
+    // --- Intelligence Graph Assets ---
+    match /graph_assets/{assetId} {
+      allow read: if true;
+      allow write: if isSignedIn() && isValidId(assetId);
+    }
+
+    // --- User Profiles ---
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+    
+    // --- Connectivity Test Path ---
+    match /test/connection {
+      allow read: if true;
+    }
+  }
+}
